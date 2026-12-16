@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شرح تعليمات الإدارة</title>
+<style>
+:root{--bg:#fafaf7;--fg:#1d1d1b;--mu:#6b6a63;--card:#fff;--line:#e2e0d6;--gold:#9a7400;--warn:#fff4d6;--warnl:#e7c15a}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--fg:#ececea;--mu:#a3a29b;--card:#1c1c1a;--line:#33332f;--gold:#e8b923;--warn:#2b2411;--warnl:#7a6320}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.9 "Segoe UI",Tahoma,Arial,sans-serif;padding:20px}
+main{max-width:760px;margin:0 auto}
+h1{font-size:26px;margin:0 0 4px}
+h2{font-size:20px;margin:34px 0 10px;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:6px}
+p{margin:8px 0}.mu{color:var(--mu);font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
+.warn{background:var(--warn);border:1px solid var(--warnl);border-radius:10px;padding:12px 16px;margin:12px 0}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--card)}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:right;vertical-align:top}
+th{color:var(--gold)}
+code{direction:ltr;unicode-bidi:embed;background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:15px}
+ol,ul{padding-inline-start:24px}li{margin:4px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>شرح تعليمات الإدارة</h1>
+<p class="mu">FALCFIT CORE: دليل استخدام لوحة الأدمن</p>
+
+<h2>فتح اللوحة</h2>
+<p>افتح رابط النشر وأضف في آخره <code>?page=admin</code> بالشكل ده: <code>.../exec?page=admin</code>. اللوحة لازم تتفتح بحساب Gmail الأدمن بس.</p>
+<div class="warn"><b>تنبيه:</b> متشاركش رابط الأدمن مع حد. والرابط لوحده مش كفاية لدخول الأدمن، لكن الأحسن إنه يفضل معاك.</div>
+
+<h2>1. العدّادات</h2>
+<p>في أول الصفحة سبع خانات بتتحدّث لوحدها:</p>
+<ul>
+<li><b>Clients:</b> كل العملاء.</li>
+<li><b>Active:</b> عملاء كودهم شغّال دلوقتي.</li>
+<li><b>Expired:</b> كودهم انتهت صلاحيته.</li>
+<li><b>Revoked:</b> كودهم اتلغى.</li>
+<li><b>Suspended:</b> موقوفين مؤقتًا.</li>
+<li><b>Sessions:</b> عدد الدخولات الشغّالة دلوقتي.</li>
+<li><b>Devices:</b> عدد الأجهزة المسجّلة.</li>
+</ul>
+
+<h2>2. إضافة عميل جديد</h2>
+<ol>
+<li>اكتب اسم العميل في <b>Client name</b>.</li>
+<li><b>Starts:</b> تاريخ بداية الكود. لو سيبته فاضي يبدأ فورًا.</li>
+<li><b>Expires:</b> تاريخ النهاية، وهو إجباري. الكود بيشتغل لحد آخر اليوم ده بتوقيت القاهرة.</li>
+<li>اضغط <b>Create client and code</b>.</li>
+<li>هيظهر كود من 16 حرف. اضغط <b>Copy</b> وخزّنه في مكان آمن.</li>
+</ol>
+<div class="warn"><b>الكود بيظهر مرة واحدة بس.</b> الجدول مش بيحتفظ بالكود نفسه، بيحتفظ ببصمته وآخر 4 حروف منه. لو ضاع، اعمل <b>New code</b> للعميل.</div>
+
+<h2>3. البحث والفلتر</h2>
+<p>خانة <b>Search clients</b> بتدوّر بالاسم. القايمة جنبها بتفلتر: الكل، أو ACTIVE، أو EXPIRED، أو REVOKED، أو SCHEDULED (لسه ما بدأش)، أو suspended، أو archived. زر <b>Refresh</b> بيحدّث الأرقام والقايمة.</p>
+
+<h2>4. كارت كل عميل</h2>
+<p>الكارت بيعرض: الاسم، وحالة العميل، وحالة الكود، وآخر 4 حروف من الكود، وتاريخ البداية والنهاية، والجهاز (متى اتسجّل وآخر دخول)، وعدد الجلسات الشغّالة. تحته الأزرار دي، وكل زر بيسألك تأكيد قبل ما ينفّذ:</p>
+<div class="wrap"><table>
+<tr><th>الزر</th><th>بيعمل إيه</th><th>يتعكس؟</th></tr>
+<tr><td><b>New code</b></td><td>يعمل كود جديد ويلغي القديم. بيستخدم التواريخ اللي في خانتي Starts وExpires فوق.</td><td>لا، القديم بيقف</td></tr>
+<tr><td><b>Edit name</b></td><td>يغيّر اسم العميل.</td><td>آه</td></tr>
+<tr><td><b>Suspend</b> / <b>Reactivate</b></td><td>إيقاف مؤقت، وإعادة التفعيل.</td><td>آه</td></tr>
+<tr><td><b>Revoke code</b></td><td>إلغاء الكود نهائيًا.</td><td>لا</td></tr>
+<tr><td><b>Reset device</b></td><td>يفضّي الجهاز المسجّل، فالعميل يقدر يدخل من جهاز جديد.</td><td>الجهاز الجديد بيتسجّل عند الدخول</td></tr>
+<tr><td><b>End sessions</b></td><td>يقفل كل الدخولات الشغّالة فورًا.</td><td>العميل يدخل تاني بالكود</td></tr>
+<tr><td><b>Archive</b></td><td>يخفي العميل من الشغل اليومي. بتلاقيه بفلتر archived.</td><td>بيتحدد من فلتر archived</td></tr>
+<tr><td><b>History</b></td><td>يعرض سجل العميل ده بس في الجدول اللي تحت.</td><td>–</td></tr>
+</table></div>
+<div class="card"><b>الفرق بين الإيقاف والإلغاء:</b> <b>Suspend</b> إيقاف مؤقت وترجعه بـ Reactivate. أما <b>Revoke code</b> فهو إلغاء نهائي، ولو العميل هيرجع لازم تدّيله <b>New code</b>.</div>
+
+<h2>5. سجل النشاط</h2>
+<p>آخر الصفحة جدول بآخر 200 حدث. كل صف فيه: الوقت (بتوقيت القاهرة)، ومين عمل الحدث (عميل أو أدمن)، ونوعه، واسم العميل، والنتيجة. بيتسجّل فيه كل دخول ناجح أو مرفوض وكل عملية إدارة. زر <b>Show all</b> بيشيل فلتر العميل ويرجّع كل السجل.</p>
+
+<h2>مواقف شائعة</h2>
+<div class="wrap"><table>
+<tr><th>لو حصل</th><th>اعمل</th></tr>
+<tr><td>العميل ضيّع الكود</td><td><b>New code</b> ثم ابعتله الكود الجديد.</td></tr>
+<tr><td>العميل غيّر موبايله أو متصفحه وظهرله إن الكود مسجّل على متصفح تاني</td><td><b>Reset device</b> ثم يجرّب تاني.</td></tr>
+<tr><td>اشتراك العميل خلص</td><td><b>New code</b> مع تاريخ Expires جديد.</td></tr>
+<tr><td>عايز توقف عميل شوية (مثلًا لحد ما يدفع)</td><td><b>Suspend</b>، وبعدين <b>Reactivate</b>.</td></tr>
+<tr><td>شاكك إن الكود وقع مع حد غلط</td><td><b>New code</b>، وبعدها <b>End sessions</b> لو لسه في دخول شغّال.</td></tr>
+<tr><td>عايز تعرف إيه اللي حصل مع عميل</td><td><b>History</b> على كارته.</td></tr>
+</table></div>
+
+<h2>نصايح للأمان</h2>
+<ul>
+<li>ابعت الكود للعميل لوحده في رسالة خاصة، وماتحطوش في مجموعة.</li>
+<li>اعمل نسخة من الجدول من حين لآخر (File ثم Make a copy في Google Sheets).</li>
+<li>ماتعدّلش الجدول بإيدك، اشتغل من اللوحة بس.</li>
+<li>لو لقيت دخولات مرفوضة كتير على نفس العميل، اعمله <b>New code</b>.</li>
+</ul>
+</main>
+</body>
+</html>
